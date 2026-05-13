@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金融支持算电协同发展的甘肃实践与思考 · 征求意见稿</title>
+<style>
+  :root {
+    --primary: #8b1e1e;
+    --accent: #c8a96a;
+    --text: #2a2a2a;
+    --text-soft: #5a5a5a;
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --border: #e8e4d9;
+    --warn-bg: #fff7e6;
+    --warn-border: #ffc869;
+    --green-bg: #f0f7ed;
+    --green-border: #9dc88d;
+    --blue-bg: #eef4fb;
+    --blue-border: #8fb8dc;
+    --mark-bg: #fff2a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "仿宋", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.85;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 30px 60px;
+  }
+  header {
+    text-align: center;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--primary);
+    margin-bottom: 30px;
+  }
+  header h1 {
+    font-family: "STSong", "方正小标宋简体", "SimSun", serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 0 0 10px;
+    letter-spacing: 2px;
+  }
+  header .meta {
+    font-size: 14px;
+    color: var(--text-soft);
+  }
+  header .meta span { margin: 0 10px; }
+  .tabs {
+    display: flex;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 30px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 10;
+    padding-top: 10px;
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 14px 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-soft);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tab:hover { color: var(--primary); background: rgba(139, 30, 30, 0.03); }
+  .tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .doc {
+    background: var(--card);
+    padding: 50px 60px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .doc .doc-title {
+    text-align: center;
+    font-family: "STSong", "方正小标宋简体", "SimSun", serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #111;
+    margin: 0 0 30px;
+    letter-spacing: 2px;
+  }
+  .doc h2 {
+    font-family: "SimHei", "黑体", sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: #222;
+    margin: 28px 0 14px;
+    letter-spacing: 1px;
+  }
+  .doc p {
+    font-size: 16px;
+    text-align: justify;
+    text-indent: 2em;
+    margin: 0 0 12px;
+    line-height: 2;
+    font-family: "STFangsong", "仿宋", "FangSong", serif;
+  }
+  .doc strong { font-weight: 600; color: #111; }
+  .doc mark {
+    background: var(--mark-bg);
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+  .version-banner {
+    padding: 12px 18px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+  .version-banner.v2 {
+    background: #f7f4ec;
+    border-left: 4px solid #a89b7a;
+    color: #6b6040;
+  }
+  .version-banner.v3 {
+    background: var(--green-bg);
+    border-left: 4px solid var(--green-border);
+    color: #3d5c2c;
+  }
+  .legend {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-top: 6px;
+  }
+  .legend mark { background: var(--mark-bg); padding: 1px 4px; }
+  .review {
+    background: var(--card);
+    padding: 40px 50px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .review h2 {
+    font-size: 20px;
+    color: var(--primary);
+    border-left: 4px solid var(--primary);
+    padding-left: 12px;
+    margin: 30px 0 18px;
+  }
+  .review h2:first-child { margin-top: 0; }
+  .issue {
+    margin: 18px 0;
+    padding: 16px 20px;
+    border-left: 4px solid;
+    border-radius: 3px;
+  }
+  .issue.must { background: #fdf0f0; border-left-color: #d04747; }
+  .issue.suggest { background: var(--warn-bg); border-left-color: var(--warn-border); }
+  .issue.verify { background: var(--blue-bg); border-left-color: var(--blue-border); }
+  .issue-title { font-weight: 600; color: #111; margin-bottom: 6px; font-size: 15px; }
+  .issue-title .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 8px;
+    font-weight: 500;
+    vertical-align: middle;
+  }
+  .badge.must { background: #d04747; color: #fff; }
+  .badge.suggest { background: #c8901a; color: #fff; }
+  .badge.verify { background: #4a7fb4; color: #fff; }
+  .issue-body { font-size: 14.5px; color: var(--text-soft); line-height: 1.85; }
+  .issue-body p { margin: 4px 0; }
+  .issue-body .orig {
+    background: #fff;
+    padding: 8px 12px;
+    margin: 6px 0;
+    border: 1px dashed #ccc;
+    border-radius: 3px;
+    color: #555;
+    font-family: "仿宋", serif;
+  }
+  .issue-body .fix {
+    background: #f0f7ed;
+    padding: 8px 12px;
+    margin: 6px 0;
+    border-left: 3px solid var(--green-border);
+    border-radius: 3px;
+    color: #2a4d1e;
+  }
+  .issue-body .fix::before { content: "→ 建议改为："; font-weight: 600; color: var(--green-border); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #f5f2e8; font-weight: 600; color: #333; }
+  .summary-box {
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+    padding: 16px 20px;
+    border-radius: 3px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .summary-box h3 { margin: 0 0 8px; color: #2c5a8c; font-size: 15px; }
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+    text-align: center;
+    font-size: 13px;
+    color: #999;
+  }
+  @media (max-width: 640px) {
+    .container { padding: 20px 14px; }
+    .doc, .review { padding: 24px 20px; }
+    header h1 { font-size: 22px; }
+    .doc .doc-title { font-size: 20px; }
+    .tab { font-size: 13px; padding: 12px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>金融支持算电协同发展的甘肃实践与思考</h1>
+    <div class="meta">
+      <span>征求意见稿</span>
+      <span>|</span>
+      <span>v2 原稿 / v3 修订稿 / 修改意见</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="v2">📄 v2 原稿</div>
+    <div class="tab" data-tab="v3">✏️ v3 修订稿</div>
+    <div class="tab" data-tab="review">📝 修改意见</div>
+  </div>
+
+  <!-- Tab 1: v2 原稿 -->
+  <div class="tab-content active" id="tab-v2">
+    <div class="version-banner v2">
+      <strong>v2 原稿</strong> · 第一版征求意见稿，保留原始表述以便对照
+    </div>
+    <div class="doc">
+      <h1 class="doc-title">金融支持算电协同发展的甘肃实践与思考</h1>
+
+      <p>算力是数字经济的核心生产力，算电协同是破解AI时代算力爆发与能源供给瓶颈的必然选择。2026年全国两会首次将"算电协同"写入政府工作报告，标志其正式跃升为国家级新基建核心战略。甘肃风光资源居全国前列，拥有全国一体化算力网络国家枢纽节点——庆阳"东数西算"产业园区，发展算电协同具有天然优势。近期，我们围绕金融支持甘肃算电协同发展开展专题调研，形成如下报告。</p>
+
+      <h2>一、金融支持算电协同发展现状</h2>
+
+      <p><strong>（一）算电协同加快推进。</strong>一是算力基础设施建设提速。全省形成以庆阳国家数据中心集群为核心，兰州、金昌、酒泉等市州差异化协同的"一核引领、多点支撑"布局。截至2026年1月，庆阳集群建成机架10.2万架、算力规模11.4万PFlops，为全国八大枢纽中算力增速最快、增量最大、智算占比最高的数据中心集群，2025年12月入选首批国家级零碳园区。二是绿电供应量大管饱。全省风光装机突破8000万千瓦、规模全国第一。三是绿电供需精准匹配。全国首个百万级"绿电聚合"直供项目首批机组并网发电，年发电量约20亿千瓦时，可满足园区约55%用电需求，到户电价控制在0.4元/千瓦时以下，较东部下降30%—50%。</p>
+
+      <p><strong>（二）金融机构协同发力。</strong>一是保障基础设施建设。农发行审批基金13.22亿元，国开行、建设银行分别授信10亿元、12亿元支持庆阳智慧零碳大数据产业园等项目；兰州银行、中国银行支持酒泉云计算中心、兰州新区大数据产业园等项目。二是创新科技金融服务。建设银行、交通银行等推出科技易贷、知识产权质押、科创贷等产品，部分机构探索"债权+股权+认股权"组合服务，将专利、研发投入转化为授信依据。三是加大绿电融资对接。国开行发放中长期贷款2.27亿元支持庆阳绿电聚合试点，多家银行围绕发电端智能调度、电网智能运维、新能源消纳等场景加大投放。</p>
+
+      <h2>二、存在的主要问题</h2>
+
+      <p><strong>（一）期限错配矛盾突出。</strong>数据中心投资回收期长达8—12年、人工智能技术研发周期通常3—5年，而银行业仍以短期流动资金贷款为主，中小银行尤其缺乏长期低成本资金，债券、REITs等直接融资工具运用不足，短期资金被迫长期占用加剧了企业流动性风险。</p>
+
+      <p><strong>（二）金融产品创新滞后。</strong>算力收益权质押、算力资产证券化等新模式尚未实现业务落地，针对"源网荷储"一体化和算电协同的专属金融产品明显缺失，省内人工智能企业股权融资渠道不畅。</p>
+
+      <p><strong>（三）信贷评估体系适配不足。</strong>金融机构对算力市场、技术迭代、绿电消纳、PUE等专业指标理解不深，缺乏针对性评估模型；项目下游招商存在不确定性，未来现金流难以准确预测；AI在能源领域应用多处于试点阶段，规模化盈利模式尚不清晰，数据合规与安全审查压力突出。</p>
+
+      <p><strong>（四）风险分担机制不健全。</strong>地方有效担保资产稀缺，公益资产、划拨土地无法抵押，风险补偿基金覆盖不足，针对AI算法失误、网络安全的专属保险产品尚未成熟，银行对初创期、轻资产项目投放意愿受限。</p>
+
+      <p><strong>（五）算电协同专属认定标准缺失。</strong>《绿色金融支持项目目录（2025年版）》已将符合PUE、绿电占比等要求的绿色数据中心纳入支持范围，但该目录聚焦单体设施能效，尚未形成针对"算电协同"一体化项目的专属认定子类。算电协同特有的算电协同率、绿电消纳率、源网荷储一体化度等核心指标缺乏量化评估体系；绿电确权机制（尤其绿电直供模式下的权属与消纳核算）、绿色算力认定标准尚未出台；绿色金融目录与碳减排支持工具之间的衔接规则有待进一步明确，"绿电+算力"一体化项目难以精准获得碳减排工具支持。</p>
+
+      <h2>三、政策建议</h2>
+
+      <p><strong>（一）完善顶层制度设计，建立算电协同专属认定子类。</strong>建议总行会同国家发展改革委、工业和信息化部、国家能源局、国家数据局等部门，在现有《绿色金融支持项目目录（2025年版）》框架下，增设"算电协同一体化项目"专属子类，明确算电协同率、绿电消纳率、源网荷储一体化度等核心量化指标；加快建立绿电直供场景下的绿电确权机制和绿色算力认定标准，打通"绿电—算力"价值链的金融可识别路径；同步细化绿色金融目录项目与碳减排支持工具的对接规则，确保符合条件的算电协同一体化项目可直接纳入碳减排工具支持范围。</p>
+
+      <p><strong>（二）优化结构性货币政策工具，精准支持算电协同重点领域。</strong>建议将算电协同项目纳入碳减排支持工具支持范围，扩大科技创新和技术改造再贷款对算力基础设施、人工智能研发的覆盖面；对西部枢纽节点给予再贷款额度倾斜，适当延长工具使用期限，适配重资产长周期特征。</p>
+
+      <p><strong>（三）推动多层次资本市场协同，拓宽长期资金来源。</strong>建议总行推动基础设施REITs在数据中心领域常态化发行，引导保险资金、产业基金等长期资本参与；统一算力收益权质押、算力资产证券化等创新业务标准与监管规则，支持投贷联动机制在算电协同领域先行先试，缓解银行体系期限错配压力。</p>
+
+      <p><strong>（四）健全风险分担与统计监测机制。</strong>建议总行会同金融监管总局，指导银行业建立算电协同专项统计制度，加强运行监测；推动建立全国性知识产权、数据资产、算力收益权评估登记与流转体系；引导保险机构开发AI算法失误、网络安全等专属保险产品，完善风险分担链条。</p>
+
+      <p><strong>（五）出台专项指导意见，强化政策引领与能力建设。</strong>建议总行研究出台金融支持算电协同发展的专项指导意见，明确财政贴息、风险补偿等配套衔接机制；组织开展"算力+电力+金融"复合型人才培训，提升全国金融系统服务新型基础设施建设的专业能力，为国家"东数西算"战略落地提供坚实金融支撑。</p>
+    </div>
+  </div>
+
+  <!-- Tab 2: v3 修订稿 -->
+  <div class="tab-content" id="tab-v3">
+    <div class="version-banner v3">
+      <strong>v3 修订稿</strong> · 已合并「必改 1—5」与「建议改 6—10」共 10 项修订
+      <div class="legend">黄色高亮 <mark>文本</mark> 为相对 v2 改动的地方；数据核实项（① ② ③…）暂按保守原则处理，待核准后再出 v3 定稿。</div>
+    </div>
+    <div class="doc">
+      <h1 class="doc-title">金融支持算电协同发展的甘肃实践与思考</h1>
+
+      <p>算力是数字经济的核心生产力，算电协同是破解AI时代算力爆发与能源供给瓶颈的必然选择。2026年全国两会首次将"算电协同"写入政府工作报告，<mark>标志算电协同上升为国家层面重点布局方向</mark>。甘肃风光资源居全国前列，拥有<mark>全国一体化算力网络国家枢纽节点（甘肃）——庆阳数据中心集群</mark>，发展算电协同具有天然优势。近期，我们围绕金融支持甘肃算电协同发展开展专题调研，形成如下报告。</p>
+
+      <h2>一、金融支持算电协同发展现状</h2>
+
+      <p><strong>（一）算电协同加快推进。</strong>一是算力基础设施建设提速。全省形成以庆阳国家数据中心集群为核心，兰州、金昌、酒泉等市州差异化协同的"一核引领、多点支撑"布局。截至2026年1月，庆阳集群建成机架10.2万架、算力规模11.4万PFlops，<mark>为全国十大数据中心集群中</mark>算力增速最快、增量最大、智算占比最高的集群，2025年12月入选首批国家级零碳园区。<mark>二是绿电供应基础扎实</mark>。全省风光装机突破8000万千瓦、<mark>位居全国前列</mark>。三是绿电供需精准匹配。全国首个百万级"绿电聚合"直供项目首批机组并网发电，年发电量约20亿千瓦时，可满足园区约55%用电需求，到户电价控制在0.4元/千瓦时以下，较东部下降30%—50%。</p>
+
+      <p><strong>（二）金融机构协同发力。</strong>一是保障基础设施建设。<mark>农发行投放政策性贷款</mark>13.22亿元，国开行、建设银行分别授信10亿元、12亿元支持庆阳智慧零碳大数据产业园等项目；兰州银行、中国银行支持酒泉云计算中心、兰州新区大数据产业园等项目。二是创新科技金融服务。建设银行、交通银行等推出科技易贷、知识产权质押、科创贷等产品，部分机构探索"债权+股权+认股权"组合服务，将专利、研发投入转化为授信依据。三是加大绿电融资对接。国开行发放中长期贷款2.27亿元支持庆阳绿电聚合试点，多家银行围绕发电端智能调度、电网智能运维、新能源消纳等场景加大投放。</p>
+
+      <h2>二、存在的主要问题</h2>
+
+      <p><strong>（一）期限错配矛盾突出。</strong>数据中心投资回收期长达8—12年、人工智能技术研发周期通常3—5年，而银行业仍以短期流动资金贷款为主，中小银行尤其缺乏长期低成本资金，债券、REITs等直接融资工具运用不足，短期资金被迫长期占用加剧了企业流动性风险。</p>
+
+      <p><strong>（二）金融产品创新滞后。</strong>算力收益权质押、算力资产证券化等新模式尚未实现业务落地，针对"源网荷储"一体化和算电协同的专属金融产品明显缺失，省内人工智能企业股权融资渠道不畅。</p>
+
+      <p><strong>（三）信贷评估体系适配不足。</strong>金融机构对算力市场、技术迭代、绿电消纳、PUE等专业指标理解不深，缺乏针对性评估模型；<mark>下游算力消纳需求和客户订单稳定性不足</mark>，未来现金流难以准确预测；AI在能源领域应用多处于试点阶段，规模化盈利模式尚不清晰，数据合规与安全审查压力突出。</p>
+
+      <p><strong>（四）风险分担机制不健全。</strong>地方有效担保资产稀缺，公益资产、划拨土地无法抵押，风险补偿基金覆盖不足，针对AI算法失误、网络安全的专属保险产品尚未成熟，银行对初创期、轻资产项目投放意愿受限。</p>
+
+      <p><strong>（五）算电协同专属认定标准缺失。</strong>《绿色金融支持项目目录（2025年版）》已将符合PUE、绿电占比等要求的绿色数据中心纳入支持范围，但<mark>该目录对算力基础设施的认定主要围绕单体设施能效（PUE、WUE等）</mark>，尚未形成针对"算电协同"一体化项目的专属认定子类。算电协同特有的算电协同率、绿电消纳率、源网荷储一体化度等核心指标缺乏量化评估体系；绿电确权机制（尤其绿电直供模式下的权属与消纳核算）、绿色算力认定标准尚未出台；绿色金融目录与碳减排支持工具之间的衔接规则有待进一步明确，"绿电+算力"一体化项目难以精准获得碳减排工具支持。</p>
+
+      <h2>三、政策建议</h2>
+
+      <p><strong>（一）完善顶层制度设计，建立算电协同<mark>专项认定类别</mark>。</strong>建议总行会同国家发展改革委、工业和信息化部、国家能源局、国家数据局等部门，在现有《绿色金融支持项目目录（2025年版）》框架下，<mark>增设"算电协同一体化项目"专项认定类别</mark>，明确算电协同率、绿电消纳率、源网荷储一体化度等核心量化指标；加快建立绿电直供场景下的绿电确权机制和绿色算力认定标准，打通"绿电—算力"价值链的金融可识别路径；同步细化绿色金融目录项目与碳减排支持工具的对接规则，确保符合条件的算电协同一体化项目可直接纳入碳减排工具支持范围。</p>
+
+      <p><strong>（二）优化结构性货币政策工具，精准支持算电协同重点领域。</strong>建议将算电协同项目纳入碳减排支持工具支持范围，扩大科技创新和技术改造再贷款对算力基础设施、人工智能研发的覆盖面；对西部枢纽节点给予再贷款额度倾斜，适当延长工具使用期限，适配重资产长周期特征。</p>
+
+      <p><strong>（三）推动多层次资本市场协同，拓宽长期资金来源。</strong>建议总行推动基础设施REITs在数据中心领域常态化发行，引导保险资金、产业基金等长期资本参与；统一算力收益权质押、算力资产证券化等创新业务标准与监管规则，支持投贷联动机制在算电协同领域先行先试，缓解银行体系期限错配压力。</p>
+
+      <p><strong>（四）健全风险分担与统计监测机制。</strong>建议总行<mark>会同国家金融监督管理总局</mark>，指导银行业建立算电协同专项统计制度，加强运行监测；<mark>会同国家知识产权局、国家数据局等部门</mark>，推动建立全国性知识产权、数据资产、算力收益权评估登记与流转体系；<mark>会同国家金融监督管理总局</mark>，引导保险机构开发AI算法失误、网络安全等专属保险产品，完善风险分担链条。</p>
+
+      <p><strong>（五）出台专项指导意见，强化政策引领与能力建设。</strong>建议总行<mark>会同财政部</mark>，研究出台金融支持算电协同发展的专项指导意见，明确财政贴息、风险补偿等配套衔接机制；组织开展"算力+电力+金融"复合型人才培训，提升全国金融系统服务新型基础设施建设的专业能力，为国家"东数西算"战略落地提供坚实金融支撑。</p>
+    </div>
+  </div>
+
+  <!-- Tab 3: 修改意见 -->
+  <div class="tab-content" id="tab-review">
+    <div class="review">
+      <div class="summary-box">
+        <h3>说明</h3>
+        以下修改意见基于"给人民银行总行报送"的定位逐段核查。按<strong>必改（事实/职责/政治表述）</strong>、<strong>建议改（措辞规范/严谨性）</strong>、<strong>需核实（数据/名称）</strong>三类呈现，共计 <strong>10 项修改建议 + 6 项数据核对</strong>。<br>
+        ✅ 前 10 项已在 v3 修订稿中合并；需核实的 6 项数据暂按保守原则处理，核准后再出 v3 定稿。
+      </div>
+
+      <h2>一、必改（事实性/职责性差错）</h2>
+
+      <div class="issue must">
+        <div class="issue-title"><span class="badge must">必改 1</span>"全国一体化算力网络国家枢纽节点——庆阳'东数西算'产业园区"</div>
+        <div class="issue-body">
+          <p>事实错误。根据国家发改委 2022 年批复：<strong>8 个国家枢纽节点 + 10 个数据中心集群</strong>。"甘肃"是枢纽节点，<strong>庆阳是甘肃枢纽下属的数据中心集群</strong>，不是枢纽节点本身。</p>
+          <div class="orig">原文：全国一体化算力网络国家枢纽节点——庆阳"东数西算"产业园区</div>
+          <div class="fix">全国一体化算力网络国家枢纽节点（甘肃）——庆阳数据中心集群</div>
+        </div>
+      </div>
+
+      <div class="issue must">
+        <div class="issue-title"><span class="badge must">必改 2</span>"全国八大枢纽中…的数据中心集群"</div>
+        <div class="issue-body">
+          <p><strong>"八大枢纽"和"集群"不是同一层级</strong>——比较对象错了。全国有 8 个枢纽节点、10 个数据中心集群。</p>
+          <div class="orig">原文：为全国八大枢纽中算力增速最快、增量最大、智算占比最高的数据中心集群</div>
+          <div class="fix">为全国十大数据中心集群中算力增速最快、增量最大、智算占比最高的集群</div>
+        </div>
+      </div>
+
+      <div class="issue must">
+        <div class="issue-title"><span class="badge must">必改 3</span>"二是绿电供应量大管饱"</div>
+        <div class="issue-body">
+          <p>口语化表述，向总行报送必须删改。</p>
+          <div class="orig">原文：二是绿电供应量大管饱</div>
+          <div class="fix">二是绿电供应基础扎实（或"保障有力"）</div>
+        </div>
+      </div>
+
+      <div class="issue must">
+        <div class="issue-title"><span class="badge must">必改 4</span>建议（四）"金融监管总局"+越界推动知识产权体系</div>
+        <div class="issue-body">
+          <p>①正式文件首次出现应使用全称"<strong>国家金融监督管理总局</strong>"；②"推动建立全国性知识产权、数据资产、算力收益权评估登记与流转体系"的主责部门是<strong>国家知识产权局、国家数据局</strong>，不是金融监管总局，需拆开表述。</p>
+          <div class="fix">建议总行<strong>会同国家金融监督管理总局</strong>，指导银行业建立算电协同专项统计制度，加强运行监测；<strong>会同国家知识产权局、国家数据局等部门</strong>，推动建立全国性知识产权、数据资产、算力收益权评估登记与流转体系；<strong>会同国家金融监督管理总局</strong>，引导保险机构开发AI算法失误、网络安全等专属保险产品…</div>
+        </div>
+      </div>
+
+      <div class="issue must">
+        <div class="issue-title"><span class="badge must">必改 5</span>建议（五）"明确财政贴息、风险补偿等配套衔接机制"</div>
+        <div class="issue-body">
+          <p>财政贴息主责是<strong>财政部</strong>，总行单独无法决定。</p>
+          <div class="fix"><strong>建议总行会同财政部</strong>，研究出台金融支持算电协同发展的专项指导意见，明确财政贴息、风险补偿等配套衔接机制…</div>
+        </div>
+      </div>
+
+      <h2>二、建议改（措辞规范与严谨性）</h2>
+
+      <div class="issue suggest">
+        <div class="issue-title"><span class="badge suggest">建议改 6</span>"标志其正式跃升为国家级新基建核心战略"</div>
+        <div class="issue-body">
+          <p>"跃升为…核心战略"搭配不当。</p>
+          <div class="fix">标志算电协同上升为国家层面重点布局方向</div>
+        </div>
+      </div>
+
+      <div class="issue suggest">
+        <div class="issue-title"><span class="badge suggest">建议改 7</span>"农发行审批基金13.22亿元"</div>
+        <div class="issue-body">
+          <p>"审批基金"不规范。建议核实实际是贷款还是基金投资。</p>
+          <div class="fix">投放政策性贷款（或基金）13.22亿元</div>
+        </div>
+      </div>
+
+      <div class="issue suggest">
+        <div class="issue-title"><span class="badge suggest">建议改 8</span>问题（三）"项目下游招商存在不确定性"</div>
+        <div class="issue-body">
+          <p>这一句放在"信贷评估体系适配"下主语偏了——招商是地方政府行为。</p>
+          <div class="fix">下游算力消纳需求和客户订单稳定性不足，未来现金流难以准确预测</div>
+        </div>
+      </div>
+
+      <div class="issue suggest">
+        <div class="issue-title"><span class="badge suggest">建议改 9</span>问题（五）"目录聚焦单体设施能效"</div>
+        <div class="issue-body">
+          <p>严谨性不够，目录实际涵盖多维指标。</p>
+          <div class="fix">目录对算力基础设施的认定主要围绕单体设施能效（PUE、WUE 等），尚未形成针对"算电协同"一体化项目的专属认定子类</div>
+        </div>
+      </div>
+
+      <div class="issue suggest">
+        <div class="issue-title"><span class="badge suggest">建议改 10</span>建议（一）"增设'算电协同一体化项目'专属子类"</div>
+        <div class="issue-body">
+          <p>"子类"偏专业术语，公文语体宜调整。</p>
+          <div class="fix">增设"算电协同一体化项目"专项认定类别（或"专属条目"）</div>
+        </div>
+      </div>
+
+      <h2>三、需核实（数据/名称）</h2>
+
+      <p style="font-size:14px; color:var(--text-soft);">请向省分行或对口部门核对以下数据，如不准确可能被总行点出。</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px;">#</th>
+            <th>原文表述</th>
+            <th>核实建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>①</td>
+            <td>全省风光装机"突破8000万千瓦、规模全国第一"</td>
+            <td>截至2024年底，内蒙古、新疆、河北风光装机均在甘肃之上，"<strong>全国第一"风险较高</strong>，建议改为"位居全国前列"；数据以最新省级统计为准</td>
+          </tr>
+          <tr>
+            <td>②</td>
+            <td>庆阳集群"机架10.2万架、算力规模11.4万PFlops"（截至2026年1月）</td>
+            <td>建议与省委金融办、庆阳市政府最新通报数据交叉核对</td>
+          </tr>
+          <tr>
+            <td>③</td>
+            <td>庆阳"2025年12月入选首批国家级零碳园区"</td>
+            <td>核对是否是国家发改委/工信部/能源局联合印发的首批零碳园区名单，注意名单层级</td>
+          </tr>
+          <tr>
+            <td>④</td>
+            <td>"到户电价控制在0.4元/千瓦时以下，较东部下降30%—50%"</td>
+            <td>核实是终端电价还是综合用电成本</td>
+          </tr>
+          <tr>
+            <td>⑤</td>
+            <td>"庆阳智慧零碳大数据产业园"</td>
+            <td>核对项目标准全称</td>
+          </tr>
+          <tr>
+            <td>⑥</td>
+            <td>"建设银行推出科技易贷、知识产权质押、科创贷"等产品线</td>
+            <td>建行/交行/招行科技金融产品线名称以其官网最新口径为准</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>四、整体观感</h2>
+
+      <div class="issue verify">
+        <div class="issue-body">
+          <p>1. <strong>全文政治站位与逻辑比较扎实</strong>，"三部委协同+总行发力"的建议结构成立，但<strong>部分建议越界</strong>（替财政部/监管总局做决策），修改后会更稳妥。</p>
+          <p>2. <strong>给行领导报送的调研报告，数字和名称错一处都扣分</strong>。上述 6 项数据建议统一让办公室或金融研究处对一遍，再用于最终版本。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    征求意见稿 · 欢迎批评指正 · 数据核实后将出 v3 定稿版
+  </footer>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const contents = document.querySelectorAll('.tab-content');
+  tabs.forEach(t => {
+    t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      contents.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById('tab-' + t.dataset.tab).classList.add('active');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
